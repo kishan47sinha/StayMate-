@@ -1,0 +1,78 @@
+═══════════════════════════════════════════════════════════════
+    HOW TO START STAYMATE WEB APP FROM TERMINAL
+═══════════════════════════════════════════════════════════════
+
+Follow these steps EXACTLY in order:
+
+───────────────────────────────────────────────────────────────
+STEP 1: CREATE .env FILE
+───────────────────────────────────────────────────────────────
+
+Create a file named ".env" in the "backend" folder.
+
+Content of backend/.env:
+─────────────────────────
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/staymate
+NODE_ENV=development
+─────────────────────────
+
+───────────────────────────────────────────────────────────────
+STEP 2: START BACKEND SERVER
+───────────────────────────────────────────────────────────────
+
+Open PowerShell or Command Prompt in project folder:
+
+cd backend
+npm install
+npm run seed
+npm start
+
+⚠️  Keep this terminal OPEN! The server runs here.
+You'll see: "Server is running on port 5000"
+
+───────────────────────────────────────────────────────────────
+STEP 3: OPEN NEW TERMINAL FOR FRONTEND
+───────────────────────────────────────────────────────────────
+
+Open a NEW PowerShell/Command Prompt window:
+
+cd frontend
+npm install
+npm run dev
+
+You'll see: "Local: http://localhost:3000"
+
+───────────────────────────────────────────────────────────────
+STEP 4: OPEN IN BROWSER
+───────────────────────────────────────────────────────────────
+
+Open your web browser and go to:
+    
+    http://localhost:3000
+
+That's it! Your StayMate app is now running! 🎉
+
+═══════════════════════════════════════════════════════════════
+
+QUICK REFERENCE:
+
+Terminal 1 (Backend):
+────────────────────
+cd backend
+npm install
+npm run seed
+npm start
+
+Terminal 2 (Frontend):
+─────────────────────
+cd frontend
+npm install
+npm run dev
+
+Browser:
+────────
+Open: http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+

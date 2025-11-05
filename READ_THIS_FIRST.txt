@@ -1,0 +1,62 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    🎉 STAYMATE - READY TO START! 🎉
+═══════════════════════════════════════════════════════════════════════════════
+
+EVERYTHING IS SET UP AND READY!
+
+Your StayMate web app is ready to launch. Follow these simple steps:
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 1: Open TWO PowerShell/Command Prompt Windows
+═══════════════════════════════════════════════════════════════════════════════
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 2: In FIRST Window - Start Backend Server
+═══════════════════════════════════════════════════════════════════════════════
+
+cd "C:\Users\KISHAN\OneDrive\Desktop\StayMate Project\backend"
+npm start
+
+Wait for message: "Server is running on port 5000"
+
+⚠️ KEEP THIS WINDOW OPEN!
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 3: In SECOND Window - Start Frontend Server
+═══════════════════════════════════════════════════════════════════════════════
+
+cd "C:\Users\KISHAN\OneDrive\Desktop\StayMate Project\frontend"
+npm run dev
+
+Wait for message: "Local: http://localhost:3000"
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 4: Open Browser
+═══════════════════════════════════════════════════════════════════════════════
+
+Go to: http://localhost:3000
+
+═══════════════════════════════════════════════════════════════════════════════
+SHORTCUT - Single Command to Copy:
+═══════════════════════════════════════════════════════════════════════════════
+
+Terminal 1:
+cd "C:\Users\KISHAN\OneDrive\Desktop\StayMate Project\backend"
+npm start
+
+Terminal 2:
+cd "C:\Users\KISHAN\OneDrive\Desktop\StayMate Project\frontend"
+npm run dev
+
+═══════════════════════════════════════════════════════════════════════════════
+THAT'S IT! Your app should be running in the browser! 🎉
+═══════════════════════════════════════════════════════════════════════════════
+
+For detailed documentation, see:
+- README.md
+- TERMINAL_COMMANDS.md
+- START_NOW.txt
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
