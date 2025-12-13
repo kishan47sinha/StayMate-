@@ -29,6 +29,16 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET PG listings created by current user
+router.get('/mine', requireAuth, async (req, res) => {
+  try {
+    const listings = await PGListing.find({ createdBy: req.user.id });
+    res.json(listings);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // GET count of all PG listings (place before dynamic :id route)
 router.get('/stats/count', async (req, res) => {
   try {
@@ -95,6 +105,41 @@ router.post('/', requireAuth, requireVerified, async (req, res) => {
   } catch (error) {
     console.error('Error creating PG listing:', error);
     res.status(400).json({ message: error.message });
+  }
+});
+
+// UPDATE a PG listing (owner only)
+router.put('/:id', requireAuth, async (req, res) => {
+  try {
+    const listing = await PGListing.findById(req.params.id);
+    if (!listing) return res.status(404).json({ message: 'PG listing not found' });
+    if (String(listing.createdBy) !== String(req.user.id)) {
+      return res.status(403).json({ message: 'Not allowed to update this listing' });
+    }
+
+    const updatableFields = [
+      'pgName',
+      'rent',
+      'address',
+      'city',
+      'ownerName',
+      'contactNumber',
+      'amenities',
+      'imageUrl',
+      'location',
+      'googleMapsLink',
+    ];
+
+    updatableFields.forEach((field) => {
+      if (field in req.body) {
+        listing[field] = req.body[field];
+      }
+    });
+
+    await listing.save();
+    res.json(listing);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 });
 

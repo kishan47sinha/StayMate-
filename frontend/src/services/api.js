@@ -115,6 +115,11 @@ export const deletePGListing = async (id) => {
   return res.data;
 };
 
+export const getMyPGListings = async () => {
+  const res = await api.get('/pglistings/mine');
+  return res.data;
+};
+
 export const fetchRoommatePosts = async (filters = {}) => {
   try {
     const response = await api.get('/roommates', { params: filters });
@@ -137,6 +142,11 @@ export const createRoommatePost = async (postData) => {
 
 export const deleteRoommatePost = async (id) => {
   const res = await api.delete(`/roommates/${id}`);
+  return res.data;
+};
+
+export const getMyRoommatePosts = async () => {
+  const res = await api.get('/roommates/mine');
   return res.data;
 };
 

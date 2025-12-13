@@ -26,6 +26,16 @@ router.get('/', async (req, res) => {
   }
 });
 
+// GET roommate posts created by current user
+router.get('/mine', requireAuth, async (req, res) => {
+  try {
+    const posts = await RoommatePost.find({ createdBy: req.user.id });
+    res.json(posts);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // GET count of all roommate posts (place before dynamic :id route)
 router.get('/stats/count', async (req, res) => {
   try {
@@ -58,6 +68,38 @@ router.post('/', requireAuth, requireVerified, async (req, res) => {
     res.status(201).json(post);
   } catch (error) {
     res.status(400).json({ message: error.message });
+  }
+});
+
+// UPDATE a roommate post (owner only)
+router.put('/:id', requireAuth, async (req, res) => {
+  try {
+    const post = await RoommatePost.findById(req.params.id);
+    if (!post) return res.status(404).json({ message: 'Roommate post not found' });
+    if (String(post.createdBy) !== String(req.user.id)) {
+      return res.status(403).json({ message: 'Not allowed to update this post' });
+    }
+
+    const updatableFields = [
+      'name',
+      'genderPreference',
+      'rentShare',
+      'location',
+      'city',
+      'contactNumber',
+      'description',
+    ];
+
+    updatableFields.forEach((field) => {
+      if (field in req.body) {
+        post[field] = req.body[field];
+      }
+    });
+
+    await post.save();
+    res.json(post);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 });
 

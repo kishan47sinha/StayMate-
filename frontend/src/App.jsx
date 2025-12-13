@@ -15,6 +15,8 @@ import Verify from './pages/Verify';
 import VerifyInfo from './pages/VerifyInfo';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
+import Profile from './pages/Profile';
+import MyListings from './pages/MyListings';
 
 function App() {
   return (
@@ -33,6 +35,22 @@ function App() {
             <Route path="/verify-info" element={<VerifyInfo />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-listings"
+              element={
+                <ProtectedRoute>
+                  <MyListings />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/add-pg"
               element={
